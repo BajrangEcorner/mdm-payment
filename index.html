@@ -3,19 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment Successful</title>
+    <title>પેમેન્ટ સફળ - Mid Day Meal</title>
+    <!-- Fallback Meta Refresh -->
+    <meta http-equiv="refresh" content="2;url=intent://payment-success#Intent;scheme=mdmapp;package=com.bharat.middaymeal;end">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f8f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 340px;
+        }
+        h2 { color: #16834A; margin-bottom: 10px; }
+        p { color: #555; font-size: 14px; }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 24px;
+            background-color: #16834A;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+    </style>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding: 50px; background: #F3F8F4;">
-    <div style="background: #fff; padding: 30px; border-radius: 16px; max-width: 400px; margin: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-        <h2 style="color: #16834A;">✅ પેમેન્ટ સફળ થયું!</h2>
-        <p style="color: #555;">તમને Mid Day Meal એપ પર પાછા લઈ જવામાં આવી રહ્યા છે...</p>
-        <a href="mdmapp://payment-success" style="display:inline-block; margin-top:20px; padding:12px 24px; background:#16834A; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold;">એપમાં પાછા જાઓ</a>
+<body>
+    <div class="card">
+        <div style="font-size: 50px;">✅</div>
+        <h2>પેમેન્ટ સફળ થયું!</h2>
+        <p>તમને 2 સેકન્ડમાં આપોઆપ <b>Mid Day Meal</b> એપ પર લઈ જવામાં આવશે...</p>
+        <a class="btn" href="intent://payment-success#Intent;scheme=mdmapp;package=com.bharat.middaymeal;end">
+            એપમાં પાછા જાઓ
+        </a>
+        <p style="font-size: 11px; color: #888; margin-top: 15px;">
+            જો આપોઆપ એપ ન ખુલે તો ઉપરના લીલા બટન પર ક્લિક કરો.
+        </p>
     </div>
 
     <script>
         setTimeout(function() {
-            window.location.href = "mdmapp://payment-success";
-        }, 2000); // 2 second pachhi automatic app khulse
+            window.location.href = "intent://payment-success#Intent;scheme=mdmapp;package=com.bharat.middaymeal;end";
+        }, 1500);
     </script>
 </body>
 </html>
