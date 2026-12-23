@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>પેમેન્ટ સફળ - Mid Day Meal</title>
-    <!-- Fallback Meta Refresh -->
-    <meta http-equiv="refresh" content="2;url=intent://payment-success#Intent;scheme=mdmapp;package=com.bharat.middaymeal;end">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>પેમેન્ટ સ્ટેટસ - Mid Day Meal</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -26,6 +27,7 @@
             width: 340px;
         }
         h2 { color: #16834A; margin-bottom: 10px; }
+        .error-title { color: #D32F2F; }
         p { color: #555; font-size: 14px; }
         .btn {
             display: inline-block;
@@ -41,22 +43,51 @@
     </style>
 </head>
 <body>
-    <div class="card">
-        <div style="font-size: 50px;">✅</div>
-        <h2>પેમેન્ટ સફળ થયું!</h2>
-        <p>તમને 2 સેકન્ડમાં આપોઆપ <b>Mid Day Meal</b> એપ પર લઈ જવામાં આવશે...</p>
-        <a class="btn" href="intent://payment-success#Intent;scheme=mdmapp;package=com.bharat.middaymeal;end">
-            એપમાં પાછા જાઓ
-        </a>
-        <p style="font-size: 11px; color: #888; margin-top: 15px;">
-            જો આપોઆપ એપ ન ખુલે તો ઉપરના લીલા બટન પર ક્લિક કરો.
-        </p>
+    <div class="card" id="mainCard">
+        <!-- JavaScript ahi content batavse -->
     </div>
 
     <script>
-        setTimeout(function() {
-            window.location.href = "intent://payment-success#Intent;scheme=mdmapp;package=com.bharat.middaymeal;end";
-        }, 1500);
+        const card = document.getElementById("mainCard");
+        const appUrl = "intent://payment-success#Intent;scheme=mdmapp;package=com.bharat.middaymeal;end";
+        const storageKey = "mdm_payment_page_used";
+
+        // 1. Check karo ke aa link aa browser ma pehla vaprai gai chhe ke nahi
+        if (localStorage.getItem(storageKey) === "true") {
+            // Jo fari history mathi khole to redirect NA karo, error batavo
+            card.innerHTML = `
+                <div style="font-size: 50px;">⚠️</div>
+                <h2 class="error-title">આ લિંક એક્સપાયર થઈ ગઈ છે!</h2>
+                <p>તમે આ પેમેન્ટ પેજનો ઉપયોગ કરી ચૂક્યા છો. સુરક્ષા કારણોસર આ પેજ ફરી ખોલી શકાશે નહીં.</p>
+                <p style="font-size: 12px; color: #888; margin-top: 15px;">કૃપા કરીને સીધી Mid Day Meal એપ ખોલો.</p>
+            `;
+        } else {
+            // 2. Pehli var khule etle "used" mark kari do
+            localStorage.setItem(storageKey, "true");
+
+            // Browser back button / history clear karva mate
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, "", window.location.pathname + "?expired=1");
+            }
+
+            // Success UI batavo
+            card.innerHTML = `
+                <div style="font-size: 50px;">✅</div>
+                <h2>પેમેન્ટ સફળ થયું!</h2>
+                <p>તમને 2 સેકન્ડમાં આપોઆપ <b>Mid Day Meal</b> એપ પર લઈ જવામાં આવશે...</p>
+                <a class="btn" href="${appUrl}" onclick="setTimeout(() => window.close(), 500);">
+                    એપમાં પાછા જાઓ
+                </a>
+                <p style="font-size: 11px; color: #888; margin-top: 15px;">
+                    જો આપોઆપ એપ ન ખુલે તો ઉપરના લીલા બટન પર ક્લિક કરો.
+                </p>
+            `;
+
+            // 1.5 second pachhi automatic app kholva no try karo
+            setTimeout(function() {
+                window.location.replace(appUrl);
+            }, 1500);
+        }
     </script>
 </body>
 </html>
