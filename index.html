@@ -43,34 +43,53 @@
     </style>
 </head>
 <body>
-    <div class="card" id="mainCard">
-        <!-- JavaScript ahi content batavse -->
-    </div>
+    <div class="card" id="mainCard"></div>
 
     <script>
         const card = document.getElementById("mainCard");
         const appUrl = "intent://payment-success#Intent;scheme=mdmapp;package=com.bharat.middaymeal;end";
-        const storageKey = "mdm_payment_page_used";
 
-        // 1. Check karo ke aa link aa browser ma pehla vaprai gai chhe ke nahi
-        if (localStorage.getItem(storageKey) === "true") {
-            // Jo fari history mathi khole to redirect NA karo, error batavo
+        // Current URL ane payment_id check karo
+        const params = new URLSearchParams(window.location.search);
+        const paymentId = params.get("razorpay_payment_id") || params.get("payment_id");
+
+        // Jo Razorpay URL ma payment_id hoy to e key vapro, nahi to last time stamp vapro
+        const now = Date.now();
+        const usedIds = JSON.parse(localStorage.getItem("mdm_used_payments") || "[]");
+        const lastUsedTime = parseInt(localStorage.getItem("mdm_last_used_time") || "0", 10);
+
+        let isExpired = false;
+
+        if (params.get("expired") === "1") {
+            isExpired = true;
+        } else if (paymentId && usedIds.includes(paymentId)) {
+            // Jo aa joono Payment ID pehla vaprai gayo hoy
+            isExpired = true;
+        } else if (!paymentId && lastUsedTime > 0 && (now - lastUsedTime) < (24 * 60 * 60 * 1000)) {
+            // Jo Payment ID na hoy ane 24 kalak ni andar history mathi fari khole
+            isExpired = true;
+        }
+
+        if (isExpired) {
             card.innerHTML = `
                 <div style="font-size: 50px;">⚠️</div>
                 <h2 class="error-title">આ લિંક એક્સપાયર થઈ ગઈ છે!</h2>
                 <p>તમે આ પેમેન્ટ પેજનો ઉપયોગ કરી ચૂક્યા છો. સુરક્ષા કારણોસર આ પેજ ફરી ખોલી શકાશે નહીં.</p>
-                <p style="font-size: 12px; color: #888; margin-top: 15px;">કૃપા કરીને સીધી Mid Day Meal એપ ખોલો.</p>
+                <p style="font-size: 12px; color: #888; margin-top: 15px;">જો તમારે ફરી પેમેન્ટ કરવું હોય તો Mid Day Meal એપમાંથી નવું પેમેન્ટ કરો.</p>
             `;
         } else {
-            // 2. Pehli var khule etle "used" mark kari do
-            localStorage.setItem(storageKey, "true");
+            // Pehli var khule etle save kari do
+            if (paymentId) {
+                usedIds.push(paymentId);
+                localStorage.setItem("mdm_used_payments", JSON.stringify(usedIds));
+            }
+            localStorage.setItem("mdm_last_used_time", now.toString());
 
-            // Browser back button / history clear karva mate
+            // Browser URL ne ?expired=1 ma badli do jethi Back/History mathi fari na khule
             if (window.history && window.history.replaceState) {
                 window.history.replaceState(null, "", window.location.pathname + "?expired=1");
             }
 
-            // Success UI batavo
             card.innerHTML = `
                 <div style="font-size: 50px;">✅</div>
                 <h2>પેમેન્ટ સફળ થયું!</h2>
@@ -83,7 +102,7 @@
                 </p>
             `;
 
-            // 1.5 second pachhi automatic app kholva no try karo
+            // Automatic app kholva no try
             setTimeout(function() {
                 window.location.replace(appUrl);
             }, 1500);
