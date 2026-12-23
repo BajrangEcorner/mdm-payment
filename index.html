@@ -58,7 +58,7 @@
             card.innerHTML = `
                 <div style="font-size: 50px;">⚠️</div>
                 <h2 class="error-title">આ લિંક એક્સપાયર થઈ ગઈ છે!</h2>
-                <p>તમે આ પેમેન્ટ પેજનો ઉપયોગ કરી ચૂક્યા છો અથવા આ લિંક માન્ય નથી. સુરક્ષા કારણોસર આ પેજ ફરી ખોલી શકાશે નહીં.</p>
+                <p>આ લિંક માન્ય નથી.</p>
                 <p style="font-size: 12px; color: #888; margin-top: 15px;">નવું પેમેન્ટ કરવા માટે કૃપા કરીને Mid Day Meal એપ ખોલો.</p>
             `;
         } else {
@@ -71,12 +71,12 @@
             card.innerHTML = `
                 <div style="font-size: 50px;">✅</div>
                 <h2>પેમેન્ટ સફળ થયું!</h2>
-                <p>તમને 2 સેકન્ડમાં આપોઆપ <b>Mid Day Meal</b> એપ પર લઈ જવામાં આવશે...</p>
+                <p>લીલું બટન દબાવતાની સાથે જ <b>Mid Day Meal</b> તમે તમારા કેન્દ્રનો હિસાબ શરૂ કરી શકો છો...</p>
                 <a class="btn" href="${appUrl}" onclick="setTimeout(() => window.close(), 300);">
-                    એપમાં પાછા જાઓ
+                    હિસાબ ચાલુ કરો.
                 </a>
                 <p style="font-size: 11px; color: #888; margin-top: 15px;">
-                    જો આપોઆપ એપ ન ખુલે તો ઉપરના લીલા બટન પર ક્લિક કરો.
+                                    લીલા બટન પર ક્લિક કરો.
                 </p>
             `;
 
